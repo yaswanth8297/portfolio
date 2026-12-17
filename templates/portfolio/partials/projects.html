@@ -1,0 +1,46 @@
+<section id="projects" class="border-b border-hairline">
+  <div class="mx-auto max-w-5xl px-6 py-14 sm:px-10 lg:py-20" x-data="{ activeCat: '{{ active_category }}' }">
+    <div class="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <div class="mb-2 flex items-baseline gap-3">
+          <span class="font-mono text-xs text-terracotta">02</span>
+          <h2 class="font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[34px]">
+            Selected Work
+          </h2>
+        </div>
+        <p class="max-w-[60ch] text-sm leading-6 text-umber">
+          Full-stack web platforms, Python ML tools, automation workflows, and native Android utilities
+        </p>
+      </div>
+
+      <!-- HTMX Category Filter Controls -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+        {% for cat in categories %}
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="activeCat === '{{ cat.slug }}'"
+            @click="activeCat = '{{ cat.slug }}'"
+            hx-get="{% url 'portfolio:filter_projects' %}?category={{ cat.slug }}"
+            hx-target="#project-grid"
+            hx-swap="innerHTML swap:120ms settle:180ms"
+            :class="activeCat === '{{ cat.slug }}'
+              ? 'border-terracotta bg-terracotta text-rag'
+              : 'border-hairline bg-rag text-umber hover:border-[#BEB6A5] hover:text-ink'"
+            class="inline-flex h-9 items-center gap-2 rounded-lg border px-3.5 text-xs font-medium transition-colors"
+          >
+            <span>{{ cat.label }}</span>
+            <span
+              :class="activeCat === '{{ cat.slug }}' ? 'text-rag/80' : 'text-stone'"
+              class="font-mono text-xs tabular-nums"
+            >{{ cat.count }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div id="project-grid">
+      {% include 'portfolio/partials/project_grid.html' %}
+    </div>
+  </div>
+</section>

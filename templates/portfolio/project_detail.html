@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }} — {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="border-b border-hairline">
+  <div class="mx-auto max-w-4xl px-6 py-16 sm:px-10">
+    <a href="{% url 'portfolio:index' %}#projects" class="inline-flex items-center gap-2 font-mono text-xs text-umber hover:text-ink">
+      ← Back to projects
+    </a>
+
+    <div class="mt-6 flex flex-wrap items-center gap-2.5">
+      <span class="rounded border border-terracotta/30 bg-terracotta/10 px-2.5 py-0.5 font-mono text-xs font-medium text-terracotta">
+        {{ project.badge }}
+      </span>
+      <span class="font-mono text-xs text-stone">{{ project.category_label }} · {{ project.year }}</span>
+    </div>
+
+    <h1 class="mt-4 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
+      {{ project.title }}
+    </h1>
+
+    <p class="mt-4 max-w-[62ch] text-base leading-7 text-umber">{{ project.summary }}</p>
+    <p class="mt-2 max-w-[62ch] text-sm leading-6 text-stone">{{ project.description }}</p>
+
+    {% if project.features %}
+      <div class="paper-card mt-8 rounded-xl p-6">
+        <h2 class="mb-4 font-mono text-xs text-stone">Key capabilities</h2>
+        <ul class="space-y-2.5">
+          {% for feat in project.features %}
+            <li class="flex items-start gap-3 text-sm text-ink">
+              <span class="font-mono text-xs text-stone tabular-nums">0{{ forloop.counter }}</span>
+              <span>{{ feat }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      {% for tech in project.tech_stack %}
+        <span class="rounded border border-hairline bg-rag px-2.5 py-1 font-mono text-xs text-umber">
+          {{ tech }}
+        </span>
+      {% endfor %}
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      {% if project.live_url %}
+        <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center gap-2 rounded-lg bg-terracotta px-5 text-sm font-medium text-rag hover:bg-[#9E2F11]">
+          Open Live App ↗
+        </a>
+      {% endif %}
+      {% if project.repo_url %}
+        <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center gap-2 rounded-lg border border-hairline bg-rag px-5 text-sm font-medium text-ink hover:border-[#BEB6A5]">
+          View Repository ↗
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

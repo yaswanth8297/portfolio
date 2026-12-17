@@ -1,0 +1,13 @@
+<footer class="bg-paper">
+  <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-6 py-8 sm:flex-row sm:items-center sm:px-10">
+    <div class="font-mono text-xs text-stone">
+      <span>{{ profile.name }}</span>
+      <span class="mx-2 text-hairline">/</span>
+      <span>Built with Django, HTMX, Alpine.js &amp; Tailwind CSS</span>
+    </div>
+    <div class="flex items-center gap-5 font-mono text-xs text-umber">
+      <a href="#top" class="transition-colors hover:text-ink">Top ↑</a>
+      <a href="{{ profile.links.github }}" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-terracotta">GitHub</a>
+    </div>
+  </div>
+</footer>

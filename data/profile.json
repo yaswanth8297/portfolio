@@ -1,0 +1,46 @@
+{
+  "name": "Yaswanth Vavilapalli",
+  "initials": "YV",
+  "handle": "yaswanth8297",
+  "location": "Visakhapatnam, Andhra Pradesh, India",
+  "short_location": "Visakhapatnam, IN",
+  "role": "Computer Science & Engineering Student | Python Developer & AI Builder",
+  "hero_headline": "Practical Python backends, ML classifiers, and systems built end-to-end.",
+  "bio": "Final-year B.Tech CSE student who builds practical software end-to-end—focusing on Python backends, machine learning tools, automation pipelines, and hands-on systems troubleshooting.",
+  "about_extended": "Alongside full-stack web applications and automated Python workflows, I work comfortably close to the machine: dual-booting Linux distributions, debugging Windows internals, and prototyping embedded circuits on Arduino UNO, 8051, MSP430, and Raspberry Pi.",
+  "status": "Open to Internships & SWE Roles",
+  "current_focus": "Preparing for GATE 2027 (Computer Science & IT)",
+  "education": [
+    {
+      "degree": "B.Tech in Computer Science & Engineering (IT/CSE)",
+      "institution": "Dr. Lankapalli Bullayya College of Engineering",
+      "affiliation": "Affiliated with Andhra University, Visakhapatnam",
+      "period": "Final Year (2026–2027)",
+      "metric": "GATE 2027 Aspirant"
+    },
+    {
+      "degree": "Class 10 Board Examinations",
+      "institution": "Secondary School Certificate",
+      "affiliation": "Board Examination Score",
+      "period": "Completed",
+      "metric": "592 / 600 (98.67%)"
+    }
+  ],
+  "coursework": [
+    "Data Structures & Algorithms",
+    "Discrete Mathematics",
+    "Cryptography & Network Security",
+    "Database Management Systems (DBMS)",
+    "Compiler Design",
+    "Machine Learning",
+    "Data Science",
+    "Object-Oriented Software Engineering",
+    "Human-Computer Interaction",
+    "Embedded Systems"
+  ],
+  "links": {
+    "email": "",
+    "github": "https://github.com/yaswanth8297",
+    "linkedin": ""
+  }
+}

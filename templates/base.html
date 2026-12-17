@@ -1,0 +1,186 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }} — Python Developer &amp; AI Builder{% endblock %}</title>
+  <meta name="description" content="{{ profile.bio }}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+
+  <!-- Fonts: Newsreader (Editorial Display), IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS configured to Warm Archival Paper tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F5F2EB',
+            rail: '#EFECE3',
+            rag: '#FCFBF8',
+            sand: '#EAE4D8',
+            hairline: '#DDD7CB',
+            ink: '#181613',
+            umber: '#575148',
+            stone: '#6E675C',
+            terracotta: '#B93815',
+            prussian: '#1D5B79',
+            pine: '#15803D',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+
+  <!-- HTMX + Alpine.js -->
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  <script src="{% static 'js/portfolio.js' %}" defer></script>
+</head>
+<body
+  class="bg-paper text-ink antialiased selection:bg-terracotta/15 selection:text-ink"
+  x-data="{ activeSection: 'about', mobileOpen: false }"
+  x-init="
+    const ids = ['about', 'projects', 'skills', 'achievements', 'contact'];
+    const updateActive = () => {
+      let current = 'about';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 180) current = id;
+      }
+      activeSection = current;
+    };
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+  "
+>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-rag">
+    Skip to content
+  </a>
+
+  <!-- Mobile Top Header (< lg) -->
+  {% include 'portfolio/partials/nav.html' %}
+
+  <div class="mx-auto flex max-w-[1400px] flex-col lg:flex-row">
+    <!-- Persistent Desktop Left Index Rail (lg+) -->
+    <aside class="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[272px] lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-hairline lg:bg-rail lg:px-7 lg:py-8">
+      <div>
+        <a href="{% url 'portfolio:index' %}#top" class="group inline-flex items-center gap-3 text-ink">
+          <span class="relative flex h-8 w-8 items-center justify-center rounded-md bg-ink font-mono text-xs font-medium text-rag">
+            YV
+            <span class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border border-rail bg-terracotta" aria-hidden="true"></span>
+          </span>
+          <div>
+            <span class="block font-serif text-lg font-medium leading-tight tracking-[-0.01em]">
+              {{ profile.name }}
+            </span>
+            <span class="block font-mono text-[11px] text-stone">
+              {{ profile.short_location }}
+            </span>
+          </div>
+        </a>
+
+        <div class="mt-6 flex items-start gap-2.5 border-y border-hairline py-3">
+          <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-pine" aria-hidden="true"></span>
+          <span class="font-mono text-[11px] leading-4 text-umber">{{ profile.status }}</span>
+        </div>
+
+        <nav aria-label="Section index" class="mt-6 space-y-1">
+          <a
+            href="{% url 'portfolio:index' %}#about"
+            :class="activeSection === 'about' ? 'bg-rag text-ink border-hairline shadow-sm' : 'border-transparent text-umber hover:text-ink hover:bg-paper/60'"
+            class="flex h-9 items-center justify-between rounded-lg border px-3 text-sm transition-colors"
+          >
+            <span>About</span>
+            <span class="font-mono text-xs text-stone tabular-nums">01</span>
+          </a>
+          <a
+            href="{% url 'portfolio:index' %}#projects"
+            :class="activeSection === 'projects' ? 'bg-rag text-ink border-hairline shadow-sm' : 'border-transparent text-umber hover:text-ink hover:bg-paper/60'"
+            class="flex h-9 items-center justify-between rounded-lg border px-3 text-sm transition-colors"
+          >
+            <span>Projects</span>
+            <span class="font-mono text-xs text-stone tabular-nums">02</span>
+          </a>
+          <a
+            href="{% url 'portfolio:index' %}#skills"
+            :class="activeSection === 'skills' ? 'bg-rag text-ink border-hairline shadow-sm' : 'border-transparent text-umber hover:text-ink hover:bg-paper/60'"
+            class="flex h-9 items-center justify-between rounded-lg border px-3 text-sm transition-colors"
+          >
+            <span>Skills</span>
+            <span class="font-mono text-xs text-stone tabular-nums">03</span>
+          </a>
+          <a
+            href="{% url 'portfolio:index' %}#achievements"
+            :class="activeSection === 'achievements' ? 'bg-rag text-ink border-hairline shadow-sm' : 'border-transparent text-umber hover:text-ink hover:bg-paper/60'"
+            class="flex h-9 items-center justify-between rounded-lg border px-3 text-sm transition-colors"
+          >
+            <span>Achievements</span>
+            <span class="font-mono text-xs text-stone tabular-nums">04</span>
+          </a>
+          <a
+            href="{% url 'portfolio:index' %}#contact"
+            :class="activeSection === 'contact' ? 'bg-rag text-ink border-hairline shadow-sm' : 'border-transparent text-umber hover:text-ink hover:bg-paper/60'"
+            class="flex h-9 items-center justify-between rounded-lg border px-3 text-sm transition-colors"
+          >
+            <span>Contact</span>
+            <span class="font-mono text-xs text-stone tabular-nums">05</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="space-y-4 border-t border-hairline pt-5">
+        <div class="space-y-1">
+          <p class="font-mono text-[11px] text-stone">Current Focus</p>
+          <p class="text-xs font-medium text-ink">GATE 2027 (CS &amp; IT)</p>
+          <p class="text-xs text-umber">B.Tech CSE · DLBCE</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="{% url 'portfolio:index' %}#contact"
+            class="inline-flex h-9 flex-1 items-center justify-center rounded-lg bg-terracotta px-3 text-xs font-medium text-rag transition-colors hover:bg-[#9E2F11]"
+          >
+            Get in Touch
+          </a>
+          <a
+            href="{{ profile.links.github }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-rag text-umber transition-colors hover:border-[#BEB6A5] hover:text-ink"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Editorial Canvas -->
+    <div class="min-w-0 flex-1">
+      <main id="main-content">
+        {% block content %}{% endblock %}
+      </main>
+      {% include 'portfolio/partials/footer.html' %}
+    </div>
+  </div>
+
+  <!-- HTMX Project Inspector Modal Container -->
+  <div id="project-modal-root" aria-live="polite"></div>
+</body>
+</html>

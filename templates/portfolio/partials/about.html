@@ -1,0 +1,71 @@
+<section id="about" class="border-b border-hairline">
+  <div class="mx-auto max-w-5xl px-6 py-14 sm:px-10 lg:py-20">
+    <div class="mb-10 flex items-baseline gap-3">
+      <span class="font-mono text-xs text-terracotta">01</span>
+      <h2 class="font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[34px]">
+        About &amp; Academic Foundations
+      </h2>
+    </div>
+
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Bio & Core CS Foundations -->
+      <div class="lg:col-span-7">
+        <div class="max-w-[62ch] space-y-4 text-base leading-7 text-umber">
+          <p class="text-ink">
+            I work across the software stack with Python as my primary tool—from Django and FastAPI services to TF-IDF machine learning classifiers and scheduled GitHub Actions pipelines.
+          </p>
+          <p>
+            {{ profile.about_extended }}
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-mono text-xs text-stone">Core CS foundations</h3>
+            <span class="font-mono text-xs text-prussian">{{ profile.current_focus }}</span>
+          </div>
+          <div class="paper-card grid grid-cols-1 divide-y divide-hairline overflow-hidden rounded-xl sm:grid-cols-2 sm:divide-y-0">
+            {% for subject in profile.coursework %}
+              <div class="flex min-h-[44px] items-baseline gap-3 border-hairline px-4 py-3 text-sm leading-5 text-umber {% if forloop.revcounter > 2 %}sm:border-b{% endif %} {% if forloop.counter|divisibleby:2 %}sm:border-l{% endif %}">
+                <span class="font-mono text-xs text-stone tabular-nums">{{ forloop.counter|stringformat:"02d" }}</span>
+                <span class="text-ink">{{ subject }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Education Ledger -->
+      <div class="lg:col-span-5">
+        <div class="paper-card rounded-xl p-6">
+          <div class="mb-5 flex items-baseline justify-between border-b border-hairline pb-4">
+            <h3 class="font-serif text-xl font-normal text-ink">Education</h3>
+            <span class="font-mono text-xs text-stone">{{ profile.short_location }}</span>
+          </div>
+
+          <div class="space-y-6">
+            {% for edu in profile.education %}
+              <div class="{% if not forloop.last %}border-b border-hairline pb-6{% endif %}">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <span class="font-mono text-xs text-stone tabular-nums">{{ edu.period }}</span>
+                  <span class="font-mono text-xs font-medium text-terracotta tabular-nums">
+                    {{ edu.metric }}
+                  </span>
+                </div>
+                <h4 class="mt-2 text-base font-medium text-ink">
+                  {{ edu.degree }}
+                </h4>
+                <p class="mt-1 text-sm text-umber">
+                  {{ edu.institution }}
+                </p>
+                <p class="mt-0.5 text-xs text-stone">
+                  {{ edu.affiliation }}
+                </p>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

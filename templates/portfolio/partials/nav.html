@@ -1,0 +1,70 @@
+<header class="sticky top-0 z-40 border-b border-hairline bg-paper/95 backdrop-blur-md lg:hidden">
+  <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+    <a href="{% url 'portfolio:index' %}#top" class="inline-flex items-center gap-2.5 text-ink">
+      <span class="relative flex h-7 w-7 items-center justify-center rounded-md bg-ink font-mono text-xs font-medium text-rag">
+        YV
+        <span class="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-terracotta" aria-hidden="true"></span>
+      </span>
+      <span class="font-serif text-base font-medium">
+        {{ profile.name }}
+      </span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="{{ profile.links.github }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-hairline bg-rag px-2.5 font-mono text-xs text-umber hover:text-ink"
+      >
+        <span>@{{ profile.handle }}</span>
+      </a>
+      <button
+        type="button"
+        @click="mobileOpen = !mobileOpen"
+        :aria-expanded="mobileOpen"
+        aria-label="Toggle navigation menu"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-hairline bg-rag text-umber hover:text-ink"
+      >
+        <svg x-show="!mobileOpen" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg x-show="mobileOpen" style="display: none;" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div
+    x-show="mobileOpen"
+    x-transition.opacity.duration.150ms
+    @click.outside="mobileOpen = false"
+    class="border-t border-hairline bg-rag px-6 py-3"
+    style="display: none;"
+  >
+    <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+      <a href="{% url 'portfolio:index' %}#about" @click="mobileOpen = false" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-umber hover:bg-sand hover:text-ink">
+        <span>About</span>
+        <span class="font-mono text-xs text-stone">01</span>
+      </a>
+      <a href="{% url 'portfolio:index' %}#projects" @click="mobileOpen = false" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-umber hover:bg-sand hover:text-ink">
+        <span>Projects</span>
+        <span class="font-mono text-xs text-stone">02</span>
+      </a>
+      <a href="{% url 'portfolio:index' %}#skills" @click="mobileOpen = false" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-umber hover:bg-sand hover:text-ink">
+        <span>Skills</span>
+        <span class="font-mono text-xs text-stone">03</span>
+      </a>
+      <a href="{% url 'portfolio:index' %}#achievements" @click="mobileOpen = false" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-umber hover:bg-sand hover:text-ink">
+        <span>Achievements</span>
+        <span class="font-mono text-xs text-stone">04</span>
+      </a>
+      <a href="{% url 'portfolio:index' %}#contact" @click="mobileOpen = false" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-umber hover:bg-sand hover:text-ink">
+        <span>Contact</span>
+        <span class="font-mono text-xs text-stone">05</span>
+      </a>
+    </nav>
+  </div>
+</header>

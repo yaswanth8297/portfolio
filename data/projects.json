@@ -1,0 +1,317 @@
+[
+  {
+    "slug": "careerpilot-ai",
+    "title": "CareerPilot AI",
+    "badge": "Featured Flagship",
+    "category": "python-ai",
+    "categories": ["python-ai", "web"],
+    "category_label": "AI & Full-Stack Web",
+    "year": "2026",
+    "featured": true,
+    "highlight": true,
+    "summary": "A full-stack, agentic AI career co-pilot and placement preparation platform built specifically for college students.",
+    "description": "Designed to take students from raw resume drafts to targeted placement readiness through four integrated modules, alongside a companion Python + Flask + SQLite backend implementation.",
+    "features": [
+      "ATS resume auditor with structural scoring and keyword gap analysis",
+      "90-day personalized roadmap generator paced to target roles",
+      "Skill-based job matcher aligning student competencies to openings",
+      "Mock interview module for structured technical and behavioral practice"
+    ],
+    "tech_stack": [
+      "Python / Flask",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "live_url": "https://internship-career-pilot.vercel.app/",
+    "repo_url": "https://github.com/yaswanth8297/CareerPilot"
+  },
+  {
+    "slug": "fake-news-detection",
+    "title": "Fake News Detection (ML)",
+    "badge": "Python & ML",
+    "category": "python-ai",
+    "categories": ["python-ai"],
+    "category_label": "Python & ML",
+    "year": "2025",
+    "featured": false,
+    "highlight": true,
+    "summary": "A machine learning text classifier built with Python, TF-IDF vectorization, and Logistic Regression, deployed with an interactive Streamlit web interface.",
+    "description": "Transforms raw article text into weighted n-gram TF-IDF features for fast, interpretable binary classification with live confidence output.",
+    "features": [
+      "Text preprocessing and TF-IDF feature extraction pipeline",
+      "Supervised Logistic Regression classifier trained in scikit-learn",
+      "Interactive Streamlit interface for real-time article verification"
+    ],
+    "tech_stack": [
+      "Python",
+      "scikit-learn",
+      "TF-IDF",
+      "Logistic Regression",
+      "Streamlit"
+    ],
+    "live_url": "",
+    "repo_url": ""
+  },
+  {
+    "slug": "youtube-shorts-clipper",
+    "title": "Automated YouTube Shorts Clipping Pipeline",
+    "badge": "Python & CI",
+    "category": "python-ai",
+    "categories": ["python-ai"],
+    "category_label": "Python & Automation",
+    "year": "2026",
+    "featured": false,
+    "highlight": true,
+    "summary": "An automated Python content workflow scheduled via GitHub Actions to process, edit, and publish attributed short-form clips.",
+    "description": "Eliminates manual clipping overhead with deterministic Python scripts triggered on a CI cron schedule.",
+    "features": [
+      "Automated media ingest, trimming, and vertical formatting in Python",
+      "Scheduled execution via GitHub Actions workflows",
+      "Consistent source attribution baked into the publishing step"
+    ],
+    "tech_stack": [
+      "Python",
+      "GitHub Actions",
+      "Automation Scripting",
+      "CLI Pipeline"
+    ],
+    "live_url": "",
+    "repo_url": "https://github.com/yaswanth8297/youtube-clipper"
+  },
+  {
+    "slug": "oceanview-3d",
+    "title": "OceanView 3D (SEABOX)",
+    "badge": "SIH Concept",
+    "category": "web",
+    "categories": ["web", "python-ai"],
+    "category_label": "3D Visualization & SIH",
+    "year": "2026",
+    "featured": false,
+    "highlight": true,
+    "summary": "INCOIS 3D ocean data visualization and hydrodynamics platform conceptualized for Smart India Hackathon using Python, Vite, and Three.js.",
+    "description": "Built around interactive spatial ocean data rendering to make marine telemetry readable during Smart India Hackathon exploration.",
+    "features": [
+      "Interactive Three.js 3D ocean viewport and hydrodynamics layers",
+      "Python-backed ocean data processing for INCOIS telemetry concepts",
+      "Built and versioned for Smart India Hackathon (SIH)"
+    ],
+    "tech_stack": [
+      "Python",
+      "Three.js",
+      "Vite",
+      "Smart India Hackathon"
+    ],
+    "live_url": "",
+    "repo_url": "https://github.com/yaswanth8297/SIH_3D"
+  },
+  {
+    "slug": "codetotelugu-sfic",
+    "title": "CodeToTelugu (SFIC 2026)",
+    "badge": "Python IDE",
+    "category": "python-ai",
+    "categories": ["python-ai", "web"],
+    "category_label": "EdTech & Web IDE",
+    "year": "2026",
+    "featured": false,
+    "highlight": true,
+    "summary": "A browser-based Python learning IDE pairing React 19, Vite, and Monaco Editor to help regional-language learners write and run Python.",
+    "description": "Combines a dark-capable Monaco code editor with structured Python lessons and automated Vitest test coverage.",
+    "features": [
+      "Embedded Monaco Editor configured for Python syntax and ergonomics",
+      "Guided beginner-friendly workflow tailored for Telugu-medium students",
+      "Verified frontend test suite with Vitest"
+    ],
+    "tech_stack": [
+      "Python Education",
+      "React 19",
+      "Monaco Editor",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "live_url": "https://codetotelugu.vercel.app",
+    "repo_url": "https://github.com/yaswanth8297/SFIC-2026"
+  },
+  {
+    "slug": "urjamitra-dre",
+    "title": "UrjaMitra (DRE Hackathon)",
+    "badge": "Field Platform",
+    "category": "mobile-systems",
+    "categories": ["web", "mobile-systems"],
+    "category_label": "Offline-First & Field Tech",
+    "year": "2026",
+    "featured": false,
+    "highlight": false,
+    "summary": "100% offline-first Decentralized Renewable Energy and rural enterprise field platform with local Indic voice support and on-device SQLite storage.",
+    "description": "Built for DRE Hackathon 2026 to deliver deterministic engineering sizing and enterprise feasibility calculations without reliable internet.",
+    "features": [
+      "Offline-first architecture backed by on-device SQLite persistence",
+      "Local Indic voice interface designed for field operators",
+      "Deterministic renewable energy sizing and feasibility modeling"
+    ],
+    "tech_stack": [
+      "JavaScript",
+      "SQLite",
+      "Offline-First",
+      "Indic Voice"
+    ],
+    "live_url": "",
+    "repo_url": "https://github.com/yaswanth8297/URJAMITRA-dre"
+  },
+  {
+    "slug": "college-companion",
+    "title": "College Companion",
+    "badge": "Campus AI",
+    "category": "web",
+    "categories": ["web", "python-ai"],
+    "category_label": "AI & Campus Web",
+    "year": "2026",
+    "featured": false,
+    "highlight": false,
+    "summary": "AI-powered college information and smart campus navigation platform built for Dr. Lankapalli Bullayya College of Engineering (DLBCOE).",
+    "description": "Centralizes admissions, department information, and campus navigation for students, parents, faculty, and visitors.",
+    "features": [
+      "AI-assisted campus query handling for DLBCOE (EAPCET code DLBC)",
+      "Structured campus navigation and department directory",
+      "Responsive full-stack deployment hosted on Vercel"
+    ],
+    "tech_stack": [
+      "JavaScript",
+      "AI Assistant",
+      "Campus Navigation",
+      "Vercel"
+    ],
+    "live_url": "https://college-companion-mocha.vercel.app",
+    "repo_url": "https://github.com/yaswanth8297/College-Companion"
+  },
+  {
+    "slug": "agrivision",
+    "title": "AgriVision",
+    "badge": "IoT & Mobile Web",
+    "category": "web",
+    "categories": ["web", "mobile-systems"],
+    "category_label": "AgriTech & IoT",
+    "year": "2026",
+    "featured": false,
+    "highlight": false,
+    "summary": "Mobile-first 9:16 farm planner and hardware IoT advisory platform evolved from the B.Tech CSE Design Thinking project.",
+    "description": "Designed for smallholder farmers with mobile-native proportions, visual crop planning, and IoT sensor integration.",
+    "features": [
+      "Mobile-first 9:16 interface layout built for field usability",
+      "AI advisory paired with hardware IoT integration hooks",
+      "Live production deployment on Vercel"
+    ],
+    "tech_stack": [
+      "JavaScript",
+      "IoT Integration",
+      "Mobile-First UI",
+      "Vercel"
+    ],
+    "live_url": "https://agrivision-teal-alpha.vercel.app",
+    "repo_url": "https://github.com/yaswanth8297/AgriVision"
+  },
+  {
+    "slug": "farm-to-pharmacy-herblink",
+    "title": "Farm to Pharmacy (HerbLink)",
+    "badge": "Design Thinking",
+    "category": "web",
+    "categories": ["web"],
+    "category_label": "Web & Product Design",
+    "year": "2025",
+    "featured": false,
+    "highlight": false,
+    "summary": "A web and mobile platform connecting farmers directly with pharmacy technicians to trade medicinal plants transparently, featuring a gamified pesticide-discount points system.",
+    "description": "Developed and presented as Design Thinking project lead to shorten the medicinal herb supply chain and reward clean cultivation.",
+    "features": [
+      "Direct farmer-to-pharmacy listing and transparent trade flow",
+      "Gamified points ledger rewarding low-pesticide cultivation with discounts",
+      "Responsive interface built for both desktop and mobile field access"
+    ],
+    "tech_stack": [
+      "JavaScript",
+      "Design Thinking",
+      "Figma",
+      "Vercel"
+    ],
+    "live_url": "https://farm-to-pharmacy.vercel.app",
+    "repo_url": "https://github.com/yaswanth8297/Farm-to-Pharmacy"
+  },
+  {
+    "slug": "swamy-trailer-records",
+    "title": "Swamy Trailer Records",
+    "badge": "Kotlin Android",
+    "category": "mobile-systems",
+    "categories": ["mobile-systems"],
+    "category_label": "Native Android",
+    "year": "2026",
+    "featured": false,
+    "highlight": false,
+    "summary": "Native Kotlin and Jetpack Compose Android app for tracking trailer trips, hire calculations, and payments with automated GitHub cloud backup.",
+    "description": "Built on single-activity MVVM with Room SQLite persistence and WorkManager background sync.",
+    "features": [
+      "Jetpack Compose + Material 3 UI following system light/dark themes",
+      "Room (SQLite) local storage with KSP and StateFlow MVVM",
+      "Automated debounced and daily GitHub backup via WorkManager"
+    ],
+    "tech_stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Room SQLite",
+      "WorkManager",
+      "MVVM"
+    ],
+    "live_url": "",
+    "repo_url": "https://github.com/yaswanth8297/vehicle-hire-listing"
+  },
+  {
+    "slug": "transporter-bill-generator",
+    "title": "Transporter Bill Generator",
+    "badge": "Android Utility",
+    "category": "mobile-systems",
+    "categories": ["mobile-systems"],
+    "category_label": "Mobile & Android",
+    "year": "2026",
+    "featured": false,
+    "highlight": false,
+    "summary": "A practical native Android APK utility wrapped in Android Studio that lets transport and trailer services generate downloadable and shareable receipt images on the fly.",
+    "description": "Built for real-world transport operators who need instant, legible dispatch receipts without desktop software or printers.",
+    "features": [
+      "Fast itemized entry tailored to transport and trailer billing",
+      "On-device receipt rendering exported as shareable image files",
+      "Packaged as a standalone native Android APK via Android Studio"
+    ],
+    "tech_stack": [
+      "Android Studio",
+      "HTML / WebView",
+      "APK Utility"
+    ],
+    "live_url": "",
+    "repo_url": "https://github.com/yaswanth8297/transporter-bill-generator"
+  },
+  {
+    "slug": "engiplay",
+    "title": "EngiPlay STEM Simulators",
+    "badge": "Interactive Labs",
+    "category": "web",
+    "categories": ["web"],
+    "category_label": "TypeScript & Simulation",
+    "year": "2026",
+    "featured": false,
+    "highlight": false,
+    "summary": "Interactive STEM engineering simulation labs in TypeScript, featuring closed-loop electrical circuit building and physics-grounded logic games.",
+    "description": "Client-server TypeScript application turning physical and logical engineering principles into hands-on simulation challenges.",
+    "features": [
+      "Interactive Circuit Builder modeling closed-loop electrical paths",
+      "Six STEM simulation labs grounded in real physical principles",
+      "Modular TypeScript client and server structure"
+    ],
+    "tech_stack": [
+      "TypeScript",
+      "STEM Simulation",
+      "Client / Server"
+    ],
+    "live_url": "",
+    "repo_url": "https://github.com/yaswanth8297/Engiplay"
+  }
+]

@@ -1,0 +1,35 @@
+<section id="achievements" class="border-b border-hairline">
+  <div class="mx-auto max-w-5xl px-6 py-14 sm:px-10 lg:py-20">
+    <div class="mb-10">
+      <div class="mb-2 flex items-baseline gap-3">
+        <span class="font-mono text-xs text-terracotta">04</span>
+        <h2 class="font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[34px]">
+          Certifications &amp; Highlights
+        </h2>
+      </div>
+      <p class="max-w-[60ch] text-sm leading-6 text-umber">
+        Verified credentials, hackathon initiatives, and current engineering milestones
+      </p>
+    </div>
+
+    <div class="paper-card divide-y divide-hairline overflow-hidden rounded-xl">
+      {% for item in achievements %}
+        <div class="grid gap-3 px-6 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+          <div class="flex items-baseline gap-4 sm:col-span-3">
+            <span class="w-20 shrink-0 font-mono text-xs font-medium text-terracotta tabular-nums">{{ item.date }}</span>
+            <span class="font-mono text-xs text-stone">
+              {{ item.kind }}
+            </span>
+          </div>
+          <div class="sm:col-span-4">
+            <h3 class="text-base font-medium text-ink">{{ item.title }}</h3>
+            <p class="mt-0.5 font-mono text-xs text-prussian">{{ item.issuer }}</p>
+          </div>
+          <p class="text-sm leading-6 text-umber sm:col-span-5">
+            {{ item.detail }}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

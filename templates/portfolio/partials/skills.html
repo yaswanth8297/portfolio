@@ -1,0 +1,38 @@
+<section id="skills" class="border-b border-hairline">
+  <div class="mx-auto max-w-5xl px-6 py-14 sm:px-10 lg:py-20">
+    <div class="mb-10">
+      <div class="mb-2 flex items-baseline gap-3">
+        <span class="font-mono text-xs text-terracotta">03</span>
+        <h2 class="font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[34px]">
+          Technical Matrix
+        </h2>
+      </div>
+      <p class="max-w-[60ch] text-sm leading-6 text-umber">
+        Grouped by domain with Python at the core, spanning web tooling and embedded hardware
+      </p>
+    </div>
+
+    <div class="paper-card grid divide-y divide-hairline overflow-hidden rounded-xl sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+      {% for group in skills %}
+        <div class="p-6 {% if group.primary %}border-t-2 border-t-terracotta bg-rail/35{% endif %}">
+          <div class="mb-4 flex items-baseline justify-between gap-2 border-b border-hairline pb-3 sm:min-h-[56px]">
+            <h3 class="text-base font-medium text-ink">
+              {{ group.label }}
+            </h3>
+            {% if group.primary %}
+              <span class="font-mono text-xs font-medium text-terracotta">Core</span>
+            {% endif %}
+          </div>
+
+          <ul class="space-y-2.5">
+            {% for item in group.items %}
+              <li class="text-sm leading-5 text-umber">
+                {{ item }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

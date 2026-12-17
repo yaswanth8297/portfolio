@@ -1,0 +1,30 @@
+[
+  {
+    "date": "Sep 2025",
+    "kind": "Certification",
+    "title": "Java Essentials Certification",
+    "issuer": "Infosys Springboard",
+    "detail": "Verified core Java programming fundamentals and object-oriented constructs."
+  },
+  {
+    "date": "2025",
+    "kind": "Hackathon",
+    "title": "Smart India Hackathon (SIH)",
+    "issuer": "National Innovation Initiative",
+    "detail": "Team initiative and problem statement development, including the OceanView 3D ocean intelligence concept."
+  },
+  {
+    "date": "2025",
+    "kind": "Presentation",
+    "title": "Design Thinking Project Presenter",
+    "issuer": "Farm to Pharmacy (HerbLink)",
+    "detail": "Led the team presentation for a transparent medicinal plant marketplace with pesticide-discount incentives."
+  },
+  {
+    "date": "2026–2027",
+    "kind": "Assessments",
+    "title": "Recruitment & Applications",
+    "issuer": "TCS NextStep & NICSI",
+    "detail": "Registered for TCS NQT via TCS NextStep and applied for the AI Internship at NICSI."
+  }
+]

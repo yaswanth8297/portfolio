@@ -1,0 +1,96 @@
+{% if submitted %}
+  <div class="mb-6 rounded-lg border border-pine/30 bg-pine/10 px-4 py-3.5 text-sm text-ink" role="status">
+    <p class="font-medium text-pine">Message received, {{ sender_name }}</p>
+    <p class="mt-1 text-xs text-umber">Your inquiry has been saved</p>
+  </div>
+{% endif %}
+
+<form
+  method="post"
+  action="{% url 'portfolio:contact_submit' %}"
+  hx-post="{% url 'portfolio:contact_submit' %}"
+  hx-target="#contact-form-container"
+  hx-swap="innerHTML"
+  class="space-y-4"
+  novalidate
+>
+  {% csrf_token %}
+  {{ form.website }}
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="id_name" class="mb-1.5 block font-mono text-xs text-umber">Name</label>
+      <input
+        type="text"
+        name="name"
+        id="id_name"
+        value="{{ form.name.value|default:'' }}"
+        placeholder="Your name"
+        required
+        class="field-input"
+      >
+      {% if form.name.errors %}
+        <p class="mt-1.5 text-xs text-[#B91C1C]">{{ form.name.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label for="id_email" class="mb-1.5 block font-mono text-xs text-umber">Email</label>
+      <input
+        type="email"
+        name="email"
+        id="id_email"
+        value="{{ form.email.value|default:'' }}"
+        placeholder="you@domain.com"
+        required
+        class="field-input"
+      >
+      {% if form.email.errors %}
+        <p class="mt-1.5 text-xs text-[#B91C1C]">{{ form.email.errors.0 }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div>
+    <label for="id_subject" class="mb-1.5 block font-mono text-xs text-umber">Subject</label>
+    <input
+      type="text"
+      name="subject"
+      id="id_subject"
+      value="{{ form.subject.value|default:'' }}"
+      placeholder="Internship inquiry or project collaboration"
+      required
+      class="field-input"
+    >
+    {% if form.subject.errors %}
+      <p class="mt-1.5 text-xs text-[#B91C1C]">{{ form.subject.errors.0 }}</p>
+    {% endif %}
+  </div>
+
+  <div>
+    <label for="id_message" class="mb-1.5 block font-mono text-xs text-umber">Message</label>
+    <textarea
+      name="message"
+      id="id_message"
+      rows="4"
+      placeholder="Share role details, timeline, or technical context"
+      required
+      class="field-input resize-y"
+    >{{ form.message.value|default:'' }}</textarea>
+    {% if form.message.errors %}
+      <p class="mt-1.5 text-xs text-[#B91C1C]">{{ form.message.errors.0 }}</p>
+    {% endif %}
+  </div>
+
+  <div class="flex flex-wrap items-center justify-end pt-2">
+    <button
+      type="submit"
+      class="inline-flex h-10 items-center gap-2 rounded-lg bg-terracotta px-5 text-sm font-medium text-rag transition-colors hover:bg-[#9E2F11]"
+    >
+      <span>Send Message</span>
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M13 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+</form>

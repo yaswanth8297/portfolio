@@ -1,0 +1,60 @@
+[
+  {
+    "key": "python",
+    "label": "Primary Stack (Python)",
+    "primary": true,
+    "items": [
+      "Python",
+      "Django",
+      "FastAPI",
+      "Streamlit",
+      "scikit-learn / TF-IDF",
+      "Automation & Scripting"
+    ]
+  },
+  {
+    "key": "languages",
+    "label": "Other Languages",
+    "primary": false,
+    "items": [
+      "Java",
+      "C",
+      "JavaScript",
+      "TypeScript",
+      "PHP",
+      "R",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "key": "tools",
+    "label": "Tools & Web",
+    "primary": false,
+    "items": [
+      "Git",
+      "GitHub Actions",
+      "Android Studio",
+      "Tailwind CSS",
+      "Next.js / React",
+      "Vercel",
+      "Figma",
+      "Visual Paradigm"
+    ]
+  },
+  {
+    "key": "systems",
+    "label": "Systems & Hardware",
+    "primary": false,
+    "items": [
+      "Linux (Ubuntu, Zorin OS) dual-booting",
+      "Windows internals",
+      "Proteus 8",
+      "Keil µVision",
+      "Arduino UNO",
+      "AT89C51 (8051)",
+      "Raspberry Pi",
+      "MSP430"
+    ]
+  }
+]

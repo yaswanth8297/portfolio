@@ -1,0 +1,144 @@
+:root {
+  --bg-paper: #F5F2EB;
+  --bg-rail: #EFECE3;
+  --surface-card: #FCFBF8;
+  --surface-raised: #EAE4D8;
+  --border-hairline: #DDD7CB;
+  --border-hover: #BEB6A5;
+  --text-ink: #181613;
+  --text-secondary: #575148;
+  --text-muted: #6E675C;
+  --accent-terracotta: #B93815;
+  --accent-terracotta-hover: #9E2F11;
+  --accent-prussian: #1D5B79;
+  --status-pine: #15803D;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile archival paper card */
+.paper-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(24, 22, 19, 0.04);
+  transition: border-color 160ms var(--ease-editorial), box-shadow 160ms var(--ease-editorial), transform 160ms var(--ease-editorial);
+}
+
+.paper-card-interactive:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 6px 20px rgba(24, 22, 19, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 2px;
+}
+
+/* Subtle HTMX swap transition */
+.htmx-swapping {
+  opacity: 0.45;
+  transition: opacity 140ms var(--ease-editorial);
+}
+
+.htmx-settling {
+  opacity: 1;
+  transition: opacity 200ms var(--ease-editorial);
+}
+
+/* Anchor scroll margin */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 32px;
+  }
+}
+
+/* Form inputs on rag paper */
+.field-input {
+  width: 100%;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  color: var(--text-ink);
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 20px;
+  transition: border-color 150ms var(--ease-editorial), background-color 150ms var(--ease-editorial);
+}
+
+.field-input::placeholder {
+  color: #7D766A;
+}
+
+.field-input:hover {
+  border-color: var(--border-hover);
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--accent-terracotta);
+  background-color: var(--surface-card);
+}
+
+/* Single subtle entrance */
+@keyframes paper-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-hero {
+  animation: paper-rise 360ms var(--ease-editorial) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-hero {
+    animation: none;
+  }
+  .paper-card,
+  .paper-card-interactive:hover {
+    transition: none;
+    transform: none;
+  }
+}
